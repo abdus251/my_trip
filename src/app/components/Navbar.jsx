@@ -105,19 +105,22 @@ export default function Navbar() {
 
         {/* DESKTOP ACTIONS */}
         <div className='hidden w-full md:flex md:justify-end md:pr-10 xl:pr-0 gap-5'>
-          <button className='h-12 px-8 bg-white text-[#051036] rounded-sm text-sm hover:bg-[#3554D1] hover:text-white'>
+          <button className='h-12 px-8 bg-white text-[#051036] rounded-sm text-sm hover:bg-[#3554D1] hover:text-white cursor-pointer'>
             Become An Expert
           </button>
 
-          <button className='h-12 px-8 border border-white rounded-sm text-sm hover:bg-white hover:text-[#3554D1]'>
+          <button className='h-12 px-8 border border-white rounded-sm text-sm hover:bg-white hover:text-[#3554D1] cursor-pointer'>
             Sign In / Register
           </button>
         </div>
 
         {/* MOBILE BUTTON */}
-        <button className='xl:hidden ml-auto text-3xl text-white flex items-center gap-3'>
-          <LuCircleUserRound size={23} />
-          <TbMenu />
+        <button
+          onClick={() => setIsMenuOpen(true)}
+          className='xl:hidden ml-auto text-3xl text-white flex items-center gap-3'
+        >
+          <LuCircleUserRound size={23} className='cursor-pointer' />
+          <TbMenu className='cursor-pointer' />
         </button>
 
         {/* MOBILE MENU */}
@@ -127,7 +130,7 @@ export default function Navbar() {
         ${isMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
         >
           {/* MOBILE HEADER */}
-          <div className='flex items-center justify-between mb-4'>
+          <div className='flex items-center justify-between mb-4 cursor-pointer'>
             <p className='text-lg font-semibold text-white'>Main Menu</p>
             <button onClick={() => setIsMenuOpen(false)}>
               <TbX className='text-3xl text-white/60 hover:text-white cursor-pointer' />
